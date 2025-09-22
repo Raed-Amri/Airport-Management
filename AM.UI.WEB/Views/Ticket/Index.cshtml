@@ -1,0 +1,71 @@
+﻿@model IEnumerable<AM.ApplicationCore.Domain.Ticket>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NumTicket)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Passenger)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Flight)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DateAchat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Prix)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Siege)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VIP)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumTicket)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Passenger.EmailAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Flight.Airline)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateAchat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Prix)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Siege)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VIP)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new {PassengerFk=item.PassengerFk,FlightFk=item.FlightFk }) |
+                    @Html.ActionLink("Details", "Details", new { PassengerFk = item.PassengerFk, FlightFk = item.FlightFk }) |
+                    @Html.ActionLink("Delete", "Delete", new { PassengerFk = item.PassengerFk, FlightFk = item.FlightFk })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,157 @@
+﻿using AM.ApplicationCore.Domain;
+using AM.ApplicationCore.Interfaces;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace AM.UI.WEB.Controllers
+{
+    public class PlaneController : Controller
+
+    {
+        private readonly IServicePlane _planeService;
+        public PlaneController(IServicePlane planeService)
+        {
+            _planeService = planeService;
+
+        }
+        // GET: PlaneController
+        public ActionResult Index()
+            //lister les planes
+        {
+            return View(_planeService.GetMany().ToList());
+        }
+
+        // GET: PlaneController/Details/5
+        public ActionResult Details(int id)
+        {
+            if (id == 0)
+            {
+                return NotFound();
+            }
+
+            var plane = this._planeService.GetById((int)id);
+
+            if (plane == null)
+            {
+                return NotFound();
+            }
+
+            return View(plane);
+        }
+
+        // GET: PlaneController/Create
+        public ActionResult Create()
+        {
+            ViewBag.PlaneType = new SelectList(Enum.GetNames(typeof(PlaneType)));
+            return View();
+        }
+
+        // POST: PlaneController/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(Plane plane)
+        {
+            try
+            {
+                _planeService.Add(plane);
+                _planeService.Commit();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
+        // GET: PlaneController/Edit/5
+        public ActionResult Edit(int id)
+        {
+            if (id == 0)
+            {
+                return NotFound();
+            }
+
+            var plane = _planeService.GetById((int)id);
+
+            if (plane == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.PlaneType = new SelectList(Enum.GetNames(typeof(PlaneType)));
+            return View(plane);
+        }
+
+        // POST: PlaneController/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Plane plane)
+        {
+            try
+            {
+                _planeService.Update(plane);
+                _planeService.Commit();
+                TempData["SuccessMessage"] = "Plane updated successfully!";
+                return RedirectToAction(nameof(Index));
+            }
+            catch {
+                return View();
+            }
+
+            
+            
+        }
+
+        // GET: PlaneController/Delete/5
+        public ActionResult Delete(int id)
+        {
+            if (id == 0)
+            {
+                return NotFound();
+            }
+            //ViewBag.PlaneType = new SelectList(Enum.GetNames(typeof(PlaneType)));
+            var plane = this._planeService.GetById((int)id);
+
+            if (plane == null)
+            {
+                return NotFound();
+            }
+
+            return View(plane);
+        }
+
+        // POST: PlaneController/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(int? id)
+        {
+            var deleterecord = this._planeService.GetById((int)id);
+            if (deleterecord == null)
+            {
+                return NotFound();
+            }
+            _planeService.Delete(deleterecord);
+            _planeService.Commit();
+            TempData["ResultOk"] = "Data Deleted Successfully !";
+            return RedirectToAction("Index");
+        }
+
+         public ActionResult _Details(int id)
+        {
+            if (id == 0)
+            {
+                return NotFound();
+            }
+
+            var plane = this._planeService.GetById((int)id);
+
+            if (plane == null)
+            {
+                return NotFound();
+            }
+
+            return PartialView(plane);
+        }
+    }
+}
